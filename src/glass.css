@@ -166,3 +166,56 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-window:hover, .demo-window:focus-within { transform: none; }
 }
+
+/* A quieter, cinematic surface for the portfolio. */
+:root { --canvas: #111d21; --surface: #1d3033; --foreground: #f4f5ef; --muted-foreground: #c0cfcc; --default-accent: #c4e1d4; }
+[data-accent] { --ink: #111d21; --glass-border: rgba(196, 225, 212, .22); --glass-surface: rgba(196, 225, 212, .08); }
+[data-accent=rose] { --accent: #e7c8c3; }
+[data-accent=silver] { --accent: #e5ebe7; }
+::selection { background: var(--accent); color: var(--ink); }
+.nav { height: 74px; margin-top: 18px; border-radius: 16px; background: rgba(29, 48, 51, .8); box-shadow: none; }
+.brand { font-size: 36px; }
+.hero { padding-top: 22px; }
+.hero-intro { position: relative; display: flex; min-height: min(710px, calc(100svh - 135px)); padding: 0; overflow: hidden; border-radius: 22px; background: #1d3033; box-shadow: none; isolation: isolate; }
+.hero-video, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-video { object-fit: cover; }
+.hero-shade { background: linear-gradient(90deg, rgba(17, 29, 33, .94) 0%, rgba(17, 29, 33, .76) 48%, rgba(17, 29, 33, .3) 100%), linear-gradient(0deg, rgba(17, 29, 33, .72), transparent 45%); }
+.hero-content { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 42px; padding: clamp(28px, 4vw, 56px); }
+.hero-meta { gap: 20px; color: #e5ebe7; }
+.hero-main { max-width: 1000px; padding-block: 20px; }
+.hero-kicker { margin-bottom: 22px; color: #d3e6dd; }
+.hero h1 { margin: 0; color: #f4f5ef; }
+.hero h1 .outline { color: var(--accent); }
+.hero-summary { margin-top: 30px; max-width: 500px; color: #e5ebe7; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; }
+.hero-actions { margin-top: 30px; }
+.hero-actions .text-link { margin-top: 0; color: #f4f5ef; }
+.primary { color: #111d21; background: var(--accent); border-color: var(--accent); box-shadow: none; }
+.hero-end { display: flex; align-items: end; justify-content: space-between; gap: 20px; color: #e5ebe7; }
+.video-toggle { min-height: 44px; padding: 10px 16px; border: 1px solid rgba(244, 245, 239, .5); border-radius: 99px; background: rgba(17, 29, 33, .5); color: #f4f5ef; font: inherit; letter-spacing: inherit; white-space: nowrap; }
+.video-toggle:hover { background: #f4f5ef; color: #111d21; }
+.playground, .demo-window, .project-art, .experience article { background: rgba(29, 48, 51, .75); box-shadow: inset 0 1px rgba(244, 245, 239, .12); }
+.playground { border-radius: 22px; }
+.demo-window { background: #111d21; }
+.art-browser { background: rgba(17, 29, 33, .5); }
+.ice { background: #c4e1d4; }.rose { background: #e7c8c3; }.silver { background: #e5ebe7; }
+.about { background: #18272a; }
+.project-art, .experience article { border-radius: 20px; }
+.tags li { background: rgba(196, 225, 212, .06); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-bubble] { position: relative; transform: perspective(1100px) rotateX(var(--bubble-rotate-x, 0deg)) rotateY(var(--bubble-rotate-y, 0deg)); transition: transform .25s ease-out, border-color .3s ease, box-shadow .3s ease; }
+  [data-bubble]:hover, .project:hover .project-art[data-bubble] { transform: perspective(1100px) rotateX(var(--bubble-rotate-x, 0deg)) rotateY(var(--bubble-rotate-y, 0deg)); border-color: rgba(196, 225, 212, .5); box-shadow: inset 0 1px rgba(244, 245, 239, .22), 0 22px 50px rgba(0, 0, 0, .18); }
+  [data-bubble]::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(350px circle at var(--bubble-x, 50%) var(--bubble-y, 50%), rgba(244, 245, 239, .12), transparent 65%); transition: opacity .3s ease; }
+  [data-bubble]:hover::before { opacity: 1; }
+}
+@media (max-width: 700px) {
+  .nav { margin-top: 12px; }
+  .nav nav { background: #1d3033; }
+  .hero { padding-top: 16px; }
+  .hero-intro { min-height: 650px; padding: 0; border-radius: 18px; }
+  .hero-content { gap: 44px; padding: 24px; }
+  .hero-meta span:last-child { display: none; }
+  .hero-shade { background: linear-gradient(90deg, rgba(17, 29, 33, .9), rgba(17, 29, 33, .58)), linear-gradient(0deg, rgba(17, 29, 33, .8), transparent); }
+  .hero-summary { font-size: 16px; }
+  .hero-end { align-items: end; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-intro { background: #1d3033 url('/ocean-poster.jpg') center / cover; } }
